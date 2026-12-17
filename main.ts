@@ -134,6 +134,8 @@ while (i < n) {
   // the first four characters are folded in at the end, which is exactly
   // the "move first 4 to the end" rearrangement. Reduction is deferred
   // until the accumulator is large, keeping it inside int32 range.
+  // Hot path note: the >1e7 threshold keeps rem*100+v below 2^31, so the
+  // modulo stays on the fast int32 path instead of falling back to doubles.
   let cnt = 4;
   let rem = 0;
   let done = false;
